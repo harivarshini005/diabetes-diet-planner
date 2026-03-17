@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Diet Planner | Professional Health Portal</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- Lucide Icons for professional symbols -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <div id="app-container">
+        
+        <!-- PAGE 1: START DIRECTLY WITH INTRO -->
+        <section id="page-intro" class="page active">
+            <div class="full-split">
+                <div class="split-image">
+                    <img src="/static/img/healthy_meal_intro.png" alt="Healthy Nutrition">
+                </div>
+                <div class="split-content">
+                    <div class="brand-logo"><i data-lucide="activity"></i> Diabetes Diet Planner</div>
+                    <h2>Enjoy your healthy food</h2>
+                    <p>Experience personalized nutrition designed specifically for metabolic wellness. We simplify your health journey by adapting meal plans to your blood glucose and cholesterol levels.</p>
+                    <div class="nav-dots">
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                    <button class="btn btn-primary btn-next" onclick="navigateTo('page-allergies')">Get Started <i data-lucide="arrow-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 2: ALLERGIES -->
+        <section id="page-allergies" class="page">
+            <div class="quiz-container">
+                <div class="progress-bar"><div class="progress" style="width: 15%;"></div></div>
+                <h2>Any ingredient allergies?</h2>
+                <div class="options-grid">
+                    <div class="option" onclick="toggleOption(this, 'Gluten')">Gluten</div>
+                    <div class="option" onclick="toggleOption(this, 'Dairy')">Dairy</div>
+                    <div class="option" onclick="toggleOption(this, 'Egg')">Egg</div>
+                    <div class="option" onclick="toggleOption(this, 'Soy')">Soy</div>
+                    <div class="option" onclick="toggleOption(this, 'Peanut')">Peanut</div>
+                    <div class="option" onclick="toggleOption(this, 'Wheat')">Wheat</div>
+                    <div class="option" onclick="toggleOption(this, 'Milk')">Milk</div>
+                    <div class="option" onclick="toggleOption(this, 'Fish')">Fish</div>
+                </div>
+                <div class="quiz-nav">
+                    <button class="btn btn-text" onclick="navigateTo('page-intro')">Back</button>
+                    <button class="btn btn-primary" onclick="navigateTo('page-diet-type')">Continue</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 3: DIET TYPE (SIMPLIFIED) -->
+        <section id="page-diet-type" class="page">
+            <div class="quiz-container">
+                <div class="progress-bar"><div class="progress" style="width: 30%;"></div></div>
+                <h2>Current dietary pattern</h2>
+                <div class="options-grid" style="grid-template-columns: 1fr;">
+                    <div class="option" onclick="toggleOption(this, 'Vegetarian', true)">Vegetarian</div>
+                    <div class="option" onclick="toggleOption(this, 'Non-Vegetarian', true)">Non-Vegetarian</div>
+                    <div class="option" onclick="toggleOption(this, 'Vegan', true)">Vegan</div>
+                </div>
+                <div class="quiz-nav">
+                    <button class="btn btn-text" onclick="navigateTo('page-allergies')">Back</button>
+                    <button class="btn btn-primary" onclick="navigateTo('step-age')">Continue</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEQUENTIAL HEALTH STEPS -->
+        
+        <!-- STEP: AGE -->
+        <section id="step-age" class="page">
+            <div class="quiz-container">
+                <div class="progress-bar"><div class="progress" style="width: 45%;"></div></div>
+                <i data-lucide="user" class="step-icon"></i>
+                <h2>What is your age?</h2>
+                <div class="input-focus">
+                    <input type="number" id="age" value="30" min="18" max="100" class="premium-input">
+                    <span class="unit">years</span>
+                </div>
+                <div class="quiz-nav">
+                    <button class="btn btn-text" onclick="navigateTo('page-diet-type')">Back</button>
+                    <button class="btn btn-primary" onclick="navigateTo('step-bmi')">Next Step</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP: BMI -->
+        <section id="step-bmi" class="page">
+            <div class="quiz-container">
+                <div class="progress-bar"><div class="progress" style="width: 55%;"></div></div>
+                <i data-lucide="scale" class="step-icon"></i>
+                <h2>What is your BMI?</h2>
+                <div class="input-focus">
+                    <input type="number" id="bmi" value="23.0" step="0.1" class="premium-input">
+                    <span class="unit">kg/m²</span>
+                </div>
+                <button class="btn btn-link" onclick="skipStep('bmi', 23.0, 'step-glucose')">Skip this step</button>
+                <div class="quiz-nav">
+                    <button class="btn btn-text" onclick="navigateTo('step-age')">Back</button>
+                    <button class="btn btn-primary" onclick="navigateTo('step-glucose')">Next Step</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP: GLUCOSE -->
+        <section id="step-glucose" class="page">
+            <div class="quiz-container">
+                <div class="progress-bar"><div class="progress" style="width: 65%;"></div></div>
+                <i data-lucide="droplet" class="step-icon"></i>
+                <h2>Average Glucose Level</h2>
+                <div class="input-focus">
+                    <input type="number" id="glucose" value="120" class="premium-input">
+                    <span class="unit">mg/dL</span>
+                </div>
+                <div class="quiz-nav">
+                    <button class="btn btn-text" onclick="navigateTo('step-bmi')">Back</button>
+                    <button class="btn btn-primary" onclick="navigateTo('step-bp')">Next Step</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP: BP -->
+        <section id="step-bp" class="page">
+            <div class="quiz-container">
+                <div class="progress-bar"><div class="progress" style="width: 75%;"></div></div>
+                <i data-lucide="activity" class="step-icon"></i>
+                <h2>Blood Pressure (Systolic)</h2>
+                <div class="input-focus">
+                    <input type="number" id="bp" value="120" class="premium-input">
+                    <span class="unit">mmHg</span>
+                </div>
+                <div class="quiz-nav">
+                    <button class="btn btn-text" onclick="navigateTo('step-glucose')">Back</button>
+                    <button class="btn btn-primary" onclick="navigateTo('step-chol')">Next Step</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP: CHOLESTEROL -->
+        <section id="step-chol" class="page">
+            <div class="quiz-container">
+                <div class="progress-bar"><div class="progress" style="width: 85%;"></div></div>
+                <i data-lucide="heart" class="step-icon"></i>
+                <h2>Total Cholesterol</h2>
+                <div class="input-focus">
+                    <input type="number" id="cholesterol" value="180" class="premium-input">
+                    <span class="unit">mg/dL</span>
+                </div>
+                <div class="quiz-nav">
+                    <button class="btn btn-text" onclick="navigateTo('step-bp')">Back</button>
+                    <button class="btn btn-primary" onclick="startPrediction()">Ready to Generate</button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PAGE: DASHBOARD (RE-ALIGNED) -->
+        <section id="page-dashboard" class="page">
+            <div class="dashboard-layout">
+                <aside class="mini-sidebar">
+                    <div class="mini-logo" onclick="navigateTo('page-intro')" style="cursor: pointer;"><i data-lucide="activity"></i></div>
+                    <div class="nav-icons">
+                        <div id="nav-insights" class="nav-icon active" onclick="showDashboardTab('insights')"><i data-lucide="layout-dashboard"></i></div>
+                        <div id="nav-mealplan" class="nav-icon" onclick="showDashboardTab('meal-plan')"><i data-lucide="utensils"></i></div>
+                        <div class="nav-icon" title="Retake Assessment" onclick="confirmRetake()"><i data-lucide="rotate-ccw"></i></div>
+                    </div>
+                    <div class="user-avatar" onclick="downloadReport()" title="Download Report" style="cursor: pointer;"><i data-lucide="file-text"></i></div>
+                </aside>
+
+                <main class="dashboard-main">
+                    <header class="dash-header">
+                        <div class="user-info">
+                            <h2 id="dashWelcome">Diabetes Diet Planner</h2>
+                            <p id="dashSubText">Metabolic Insights & Diagnostic Strategy</p>
+                        </div>
+                        <div class="header-actions">
+                            <button class="btn btn-secondary" onclick="downloadReport()" style="background: white; border: 1px solid #eee; padding: 0.6rem 1.2rem; border-radius: 10px; font-size: 0.9rem;">
+                                <i data-lucide="download" size="18"></i> Clinical Report
+                            </button>
+                        </div>
+                    </header>
+
+                    <!-- TAB 1: INSIGHTS & VISUALIZATIONS -->
+                    <div id="view-insights" class="dash-tab-content active">
+                        <div class="dash-grid-refined">
+                            <div class="card diet-summary-card">
+                                <div class="card-header">
+                                    <span class="badge">METABOLIC PROFILE</span>
+                                    <i data-lucide="shield-check" class="icon-accent"></i>
+                                </div>
+                                <div class="summary-body">
+                                    <h1 id="dashDietName">Balanced Plan</h1>
+                                    <p id="dashDietDesc" style="font-size: 0.9rem; opacity: 0.8; margin-top: 0.5rem; line-height: 1.4;">Based on your glucose and BMI, we've optimized your nutrient distribution for maximum glycemic control.</p>
+                                </div>
+                                <div class="metabolic-stats">
+                                    <div class="m-stat">
+                                        <span class="m-val" id="dashKcal">1,280</span>
+                                        <span class="m-label">KCAL / DAY</span>
+                                    </div>
+                                    <div class="m-stat">
+                                        <span class="m-val" id="dashAgeDisplay">30</span>
+                                        <span class="m-label">AGE</span>
+                                    </div>
+                                    <div class="m-stat">
+                                        <span class="m-val" id="dashBmiCat">Normal</span>
+                                        <span class="m-label">CONDITION</span>
+                                    </div>
+                                    <div class="m-stat">
+                                        <span class="m-val" id="dashAccuracy">94.2%</span>
+                                        <span class="m-label">PRECISION</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card progress-card">
+                                <div class="card-header">
+                                    <h3>Metabolic Trend</h3>
+                                    <i data-lucide="trending-up"></i>
+                                </div>
+                                <div class="chart-box" style="height: 250px;">
+                                    <canvas id="weightChart"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="card radar-card">
+                                <div class="card-header">
+                                    <h3>Nutrient Balance</h3>
+                                    <i data-lucide="crosshair"></i>
+                                </div>
+                                <div class="chart-box" style="height: 250px;">
+                                    <canvas id="nutrientRadarChart"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="card baseline-card">
+                                <div class="card-header">
+                                    <h3>Clinical Baseline</h3>
+                                    <i data-lucide="activity"></i>
+                                </div>
+                                <div class="chart-box" style="height: 250px;">
+                                    <canvas id="baselineChart"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="card food-card include">
+                                <div class="card-header">
+                                    <h3>Optimized Foods</h3>
+                                    <i data-lucide="check-circle" class="status-icon green"></i>
+                                </div>
+                                <ul id="dashRecList" class="food-list"></ul>
+                            </div>
+
+                            <div class="card food-card exclude">
+                                <div class="card-header">
+                                    <h3>Restricted Foods</h3>
+                                    <i data-lucide="alert-triangle" class="status-icon red"></i>
+                                </div>
+                                <ul id="dashAvoidList" class="food-list"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: MEAL PLAN -->
+                    <div id="view-meal-plan" class="dash-tab-content" style="display: none;">
+                        <div class="card full-card">
+                            <div class="card-header">
+                                <h3>7-Day Nutrition Schedule</h3>
+                                <i data-lucide="calendar"></i>
+                            </div>
+                            <div class="table-wrapper">
+                                <table class="premium-table">
+                                    <thead>
+                                        <tr>
+                                            <th>DAY</th>
+                                            <th>BREAKFAST</th>
+                                            <th>LUNCH</th>
+                                            <th>DINNER</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="dashMealPlanMatrix">
+                                        <!-- Dynamic 7x3 Matrix -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Motion UI Loader -->
+    <div id="loader" class="loader-overlay" style="display: none;">
+        <div class="motion-loader">
+            <div class="pulse"></div>
+            <i data-lucide="cpu" class="loader-icon"></i>
+        </div>
+        <p id="loaderText">Synthesizing Metabolic Data...</p>
+    </div>
+
+    <script src="/static/js/script.js"></script>
+    <script>
+        // Init Lucide
+        lucide.createIcons();
+    </script>
+</body>
+</html>
